@@ -1,0 +1,2 @@
+python 3.12.3 numpy 1.26.4 aarch64
+# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026

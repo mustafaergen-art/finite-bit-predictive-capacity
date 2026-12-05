@@ -1,0 +1,37 @@
+% Captions for Figs. 5-7 (IEEE Trans. Inf. Theory). Numbers from fbpc_stage4_v4.csv / fbpc_stage4_v4_summary.csv (v3 + width-64, n=1e6 rerun at lr 2.5e-4).
+
+% Fig. 5 -- fig5_network_vs_lattice.pdf (figure*, full width)
+\caption{Excess rate against stored bits for quantized transformers and the lattice
+scheme on an order-$2$ Markov source with $V=4$ ($d=48$, $\eta=0.02$), for
+(a) $n=10^4$, (b) $n=10^5$, (c) $n=10^6$ training tokens. Black: Laplace estimator
+quantized to the simplex grid (Stage~3 scheme), fitted from the same sequence. Colored:
+two-layer causal transformers of width $32$ ($N=26\,756$ parameters) and width $64$
+($N=102\,660$) with every weight matrix quantized to $b$ bits per weight (per-row
+symmetric codes, fp16 scales, biases, and normalization parameters). Each point is the
+median over three training seeds, and labels give $b$; $W$ counts all stored bits.
+Dashed lines: $d/2n$. Arrows: the extra storage the width-$32$ network needs at its
+precision knee compared with the lattice scheme at the same excess rate
+($1.0\times10^3$, $8.5\times10^2$, $7.6\times10^2$).}
+\label{fig:net-vs-lattice}
+
+% Fig. 6 -- fig6_stage4_summary.pdf (figure*, full width)
+\caption{Summary of Stage~4 over three sources and three seeds per setting (markers:
+median; bars: minimum to maximum over the nine models). (a) FP32 excess rate normalized by
+$d/2n$. Medians are $2.4$, $4.0$, $3.2$ (width~$32$) and $4.1$, $5.0$, $4.1$ (width~$64$)
+for $n=10^4,10^5,10^6$, so neither network reaches the sampling floor. (b) Precision knee
+$b^*$, the smallest $b$ for which every $b'\ge b$ keeps the rate within $10\%$ of FP32.
+It rises from $5$--$6$ bits at $n=10^4$ to $8$ bits at $n=10^6$. (c) Storage overhead
+$W_{\rm net}(b^*)/W_{\rm lattice}$, where $W_{\rm lattice}$ is the budget at which the
+lattice scheme matches the network's rate at $b^*$. It ranges from $6.7\times10^2$ to
+$4.7\times10^3$ and decreases slowly with $n$. Entropy-coding the integer weight codes
+lowers it by only $3$--$6\%$. Learning rates: $5\times10^{-4}$ (width~$32$); $10^{-4}$
+(width~$64$), except $2.5\times10^{-4}$ for width~$64$ at $n=10^6$.}
+\label{fig:stage4-summary}
+
+% Fig. 7 -- fig7_precision_knee.pdf (single column)
+\caption{Rate inflation $L(b)/L_{\rm FP32}$ against bits per weight for (a) width $32$
+and (b) width $64$; median over three sources and three seeds. The shaded band marks
+$\pm10\%$. Below the knee the inflation grows by roughly an order of magnitude per bit
+removed. The knee moves to higher precision as $n$ increases, because the smaller FP32
+rate at larger $n$ leaves less room for quantization error.}
+\label{fig:knee}

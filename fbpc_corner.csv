@@ -1,0 +1,35 @@
+check,value,low,high,status
+"lower-bound floor / (1/2n), n = 10",0.7400345703657731,0.735,0.745,PASS
+"lower-bound floor / (1/2n), n = 30",0.8562746272483552,0.855,0.865,PASS
+"max upper/lower, Stage 2 (arcsine) codebook",3.47041639872062,3.0,3.5,PASS
+"max upper/lower, one stored logit",6.625109777649737,6.0,6.7,PASS
+"floor / (d/2n), d = 2, n = 1000",0.9542503124846081,0.91,1.035,PASS
+"threshold bits - (1/2)log2(n/d), arcsine, d = 2, n = 1000",0.5171078576689565,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), logit, d = 2, n = 1000",0.5171078576689565,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), p, d = 2, n = 1000",0.5171078576689565,-1.0,1.0,PASS
+"floor / (d/2n), d = 2, n = 10000",0.9918189721582045,0.91,1.035,PASS
+"threshold bits - (1/2)log2(n/d), arcsine, d = 2, n = 10000",-0.14385618977472436,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), logit, d = 2, n = 10000",0.8561438102252756,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), p, d = 2, n = 10000",-0.14385618977472436,-1.0,1.0,PASS
+"floor / (d/2n), d = 2, n = 100000",0.913243468854457,0.91,1.035,PASS
+"threshold bits - (1/2)log2(n/d), arcsine, d = 2, n = 100000",0.19517976278159388,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), logit, d = 2, n = 100000",0.19517976278159388,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), p, d = 2, n = 100000",0.19517976278159388,-1.0,1.0,PASS
+"floor / (d/2n), d = 4, n = 1000",0.9635784197699561,0.91,1.035,PASS
+"threshold bits - (1/2)log2(n/d), arcsine, d = 4, n = 1000",0.017107857668956505,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), logit, d = 4, n = 1000",0.017107857668956505,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), p, d = 4, n = 1000",0.017107857668956505,-1.0,1.0,PASS
+"floor / (d/2n), d = 4, n = 10000",1.0338446405578745,0.91,1.035,PASS
+"threshold bits - (1/2)log2(n/d), arcsine, d = 4, n = 10000",0.35614381022527564,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), logit, d = 4, n = 10000",0.35614381022527564,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), p, d = 4, n = 10000",0.35614381022527564,-1.0,1.0,PASS
+"floor / (d/2n), d = 4, n = 100000",1.0289667545059864,0.91,1.035,PASS
+"threshold bits - (1/2)log2(n/d), arcsine, d = 4, n = 100000",-0.3048202372184061,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), logit, d = 4, n = 100000",0.6951797627815939,-1.0,1.0,PASS
+"threshold bits - (1/2)log2(n/d), p, d = 4, n = 100000",0.6951797627815939,-1.0,1.0,PASS
+"median floor, order-0 model (N = 1), nats/token",0.1083312335112672,0.1075,0.1085,PASS
+"median floor, order-1 model (N = 2), nats/token",0.0541095321281513,0.0535,0.0545,PASS
+risk at W = 0 (nats),0.20155255874245234,0.195,0.205,PASS
+best risk with W < 4 bits (nats),0.13493928663323554,0.13,0.14,PASS
+"risk at one bit per parameter, W = 4 (nats)",0.06304516862078179,0.0625,0.0635,PASS
+risk ratio per further bit per parameter (mean),3.7085788045887944,3.6,3.9,PASS

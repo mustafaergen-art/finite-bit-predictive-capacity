@@ -1,0 +1,90 @@
+{"python": "3.12.3", "numpy": "1.26.4", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "Orin", "machine": "aarch64", "seed": 2026, "steps": {"10000": 3000, "100000": 8000, "1000000": 20000}, "seeds": 2}
+sweep width 64 lr 5e-04: final rate 1.855e-03 (221 s)
+sweep width 64 lr 1e-03: final rate 5.195e-03 (221 s)
+sweep width 64 lr 2e-03: final rate 1.053e-01 (223 s)
+sweep width 64 lr 4e-03: final rate 3.007e-01 (222 s)
+sweep width 32 lr 5e-04: final rate 7.322e-04 (217 s)
+sweep width 32 lr 1e-03: final rate 8.630e-04 (212 s)
+sweep width 32 lr 2e-03: final rate 1.343e-03 (216 s)
+sweep width 32 lr 4e-03: final rate 6.029e-03 (218 s)
+chosen learning rates: {64: 0.0005, 32: 0.0005}
+src 0 n=  10000 width 64 seed 0 N=102660: best step   750/3000 (83 s)  L32 7.271e-03 (final 1.858e-02)  eff 3.03 (final 7.74)  knee b*=5  W_net 5.52e+05  W_lattice 158  overhead 3.5e+03 (comp 3.32e+03)
+   rate by b: 16:7.262e-03  8:7.290e-03  6:7.587e-03  5:7.756e-03  4:9.140e-03  3:2.671e-02  2:2.459e-01
+src 0 n=  10000 width 64 seed 1 N=102660: best step   500/3000 (82 s)  L32 7.424e-03 (final 1.708e-02)  eff 3.09 (final 7.12)  knee b*=5  W_net 5.52e+05  W_lattice 158  overhead 3.5e+03 (comp 3.33e+03)
+   rate by b: 16:7.409e-03  8:7.498e-03  6:7.632e-03  5:7.630e-03  4:1.143e-02  3:5.278e-02  2:2.599e-01
+src 0 n=  10000 width 32 seed 0 N= 26756: best step  2000/3000 (80 s)  L32 5.650e-03 (final 5.410e-03)  eff 2.35 (final 2.25)  knee b*=6  W_net 1.79e+05  W_lattice 174  overhead 1.03e+03 (comp 995)
+   rate by b: 16:5.646e-03  8:5.614e-03  6:5.949e-03  5:7.140e-03  4:1.050e-02  3:6.042e-02  2:3.778e-01
+src 0 n=  10000 width 32 seed 1 N= 26756: best step  1500/3000 (80 s)  L32 5.339e-03 (final 5.849e-03)  eff 2.22 (final 2.44)  knee b*=6  W_net 1.79e+05  W_lattice 176  overhead 1.02e+03 (comp 982)
+   rate by b: 16:5.328e-03  8:5.356e-03  6:5.621e-03  5:6.609e-03  4:1.116e-02  3:5.383e-02  2:3.595e-01
+src 0 n= 100000 width 64 seed 0 N=102660: best step  2000/8000 (221 s)  L32 1.943e-03 (final 1.493e-03)  eff 8.09 (final 6.22)  knee b*=6  W_net 6.53e+05  W_lattice 203  overhead 3.22e+03 (comp 3.07e+03)
+   rate by b: 16:1.945e-03  8:1.941e-03  6:1.959e-03  5:2.221e-03  4:3.548e-03  3:1.706e-02  2:2.562e-01
+src 0 n= 100000 width 64 seed 1 N=102660: best step  3500/8000 (220 s)  L32 1.460e-03 (final 1.136e-03)  eff 6.08 (final 4.73)  knee b*=6  W_net 6.53e+05  W_lattice 205  overhead 3.18e+03 (comp 3.04e+03)
+   rate by b: 16:1.458e-03  8:1.479e-03  6:1.558e-03  5:1.614e-03  4:2.766e-03  3:9.996e-03  2:2.264e-01
+src 0 n= 100000 width 32 seed 0 N= 26756: best step  7750/8000 (215 s)  L32 6.779e-04 (final 6.995e-04)  eff 2.82 (final 2.91)  knee b*=8  W_net 2.31e+05  W_lattice 239  overhead 965 (comp 928)
+   rate by b: 16:6.781e-04  8:6.800e-04  6:8.144e-04  5:1.121e-03  4:3.739e-03  3:3.060e-02  2:4.886e-01
+src 0 n= 100000 width 32 seed 1 N= 26756: best step  5500/8000 (216 s)  L32 9.531e-04 (final 9.246e-04)  eff 3.97 (final 3.85)  knee b*=8  W_net 2.31e+05  W_lattice 212  overhead 1.09e+03 (comp 1.04e+03)
+   rate by b: 16:9.524e-04  8:9.643e-04  6:1.070e-03  5:1.827e-03  4:4.229e-03  3:3.465e-02  2:2.936e-01
+src 0 n=1000000 width 64 seed 0 N=102660: best step 18500/20000 (560 s)  L32 1.158e-04 (final 1.218e-04)  eff 4.83 (final 5.07)  knee b*=8  W_net 8.55e+05  W_lattice 291  overhead 2.93e+03 (comp 2.82e+03)
+   rate by b: 16:1.160e-04  8:1.173e-04  6:1.501e-04  5:1.983e-04  4:6.958e-04  3:3.137e-03  2:2.477e-01
+src 0 n=1000000 width 64 seed 1 N=102660: best step 18750/20000 (561 s)  L32 8.795e-05 (final 8.914e-05)  eff 3.66 (final 3.71)  knee b*=8  W_net 8.55e+05  W_lattice 294  overhead 2.9e+03 (comp 2.78e+03)
+   rate by b: 16:8.805e-05  8:9.285e-05  6:1.121e-04  5:2.249e-04  4:7.553e-04  3:2.835e-03  2:1.848e-01
+src 0 n=1000000 width 32 seed 0 N= 26756: best step 20000/20000 (551 s)  L32 7.362e-05 (final 7.362e-05)  eff 3.07 (final 3.07)  knee b*=8  W_net 2.31e+05  W_lattice 306  overhead 755 (comp 724)
+   rate by b: 16:7.410e-05  8:8.081e-05  6:1.243e-04  5:2.777e-04  4:1.540e-03  3:1.980e-02  2:2.737e-01
+src 0 n=1000000 width 32 seed 1 N= 26756: best step 18000/20000 (545 s)  L32 7.704e-05 (final 7.189e-05)  eff 3.21 (final 3.00)  knee b*=16  W_net 4.38e+05  W_lattice 307  overhead 1.43e+03 (comp 1.05e+03)
+   rate by b: 16:7.763e-05  8:8.557e-05  6:1.199e-04  5:2.481e-04  4:1.435e-03  3:1.974e-02  2:2.659e-01
+src 1 n=  10000 width 64 seed 0 N=102660: best step   750/3000 (83 s)  L32 9.731e-03 (final 2.555e-02)  eff 4.05 (final 10.64)  knee b*=5  W_net 5.52e+05  W_lattice 150  overhead 3.69e+03 (comp 3.51e+03)
+   rate by b: 16:9.732e-03  8:9.760e-03  6:1.002e-02  5:1.063e-02  4:1.230e-02  3:3.139e-02  2:3.164e-01
+src 1 n=  10000 width 64 seed 1 N=102660: best step   750/3000 (81 s)  L32 8.770e-03 (final 2.245e-02)  eff 3.65 (final 9.35)  knee b*=5  W_net 5.52e+05  W_lattice 153  overhead 3.61e+03 (comp 3.41e+03)
+   rate by b: 16:8.767e-03  8:8.730e-03  6:8.793e-03  5:9.623e-03  4:1.234e-02  3:2.830e-02  2:2.007e-01
+src 1 n=  10000 width 32 seed 0 N= 26756: best step  1250/3000 (82 s)  L32 7.543e-03 (final 7.501e-03)  eff 3.14 (final 3.13)  knee b*=6  W_net 1.79e+05  W_lattice 160  overhead 1.12e+03 (comp 1.07e+03)
+   rate by b: 16:7.540e-03  8:7.476e-03  6:7.698e-03  5:1.003e-02  4:1.466e-02  3:6.685e-02  2:3.172e-01
+src 1 n=  10000 width 32 seed 1 N= 26756: best step  2000/3000 (82 s)  L32 7.976e-03 (final 8.220e-03)  eff 3.32 (final 3.42)  knee b*=6  W_net 1.79e+05  W_lattice 160  overhead 1.12e+03 (comp 1.08e+03)
+   rate by b: 16:7.958e-03  8:7.999e-03  6:8.316e-03  5:9.018e-03  4:1.571e-02  3:5.197e-02  2:3.220e-01
+src 1 n= 100000 width 64 seed 0 N=102660: best step  3000/8000 (221 s)  L32 1.821e-03 (final 2.158e-03)  eff 7.59 (final 8.99)  knee b*=6  W_net 6.53e+05  W_lattice 200  overhead 3.26e+03 (comp 3.12e+03)
+   rate by b: 16:1.824e-03  8:1.837e-03  6:1.914e-03  5:2.049e-03  4:2.831e-03  3:9.407e-03  2:1.907e-01
+src 1 n= 100000 width 64 seed 1 N=102660: best step  1500/8000 (217 s)  L32 1.474e-03 (final 2.289e-03)  eff 6.14 (final 9.54)  knee b*=6  W_net 6.53e+05  W_lattice 206  overhead 3.16e+03 (comp 3.04e+03)
+   rate by b: 16:1.470e-03  8:1.478e-03  6:1.534e-03  5:2.236e-03  4:3.228e-03  3:1.283e-02  2:2.487e-01
+src 1 n= 100000 width 32 seed 0 N= 26756: best step  7000/8000 (217 s)  L32 8.469e-04 (final 8.448e-04)  eff 3.53 (final 3.52)  knee b*=8  W_net 2.31e+05  W_lattice 239  overhead 967 (comp 924)
+   rate by b: 16:8.469e-04  8:8.456e-04  6:9.837e-04  5:1.315e-03  4:4.676e-03  3:2.951e-02  2:3.035e-01
+src 1 n= 100000 width 32 seed 1 N= 26756: best step  5500/8000 (214 s)  L32 1.120e-03 (final 8.426e-04)  eff 4.67 (final 3.51)  knee b*=8  W_net 2.31e+05  W_lattice 228  overhead 1.01e+03 (comp 975)
+   rate by b: 16:1.120e-03  8:1.134e-03  6:1.277e-03  5:1.513e-03  4:3.765e-03  3:3.190e-02  2:3.590e-01
+src 1 n=1000000 width 64 seed 0 N=102660: best step 17750/20000 (557 s)  L32 1.894e-04 (final 1.677e-04)  eff 7.89 (final 6.99)  knee b*=6  W_net 6.53e+05  W_lattice 253  overhead 2.58e+03 (comp 2.43e+03)
+   rate by b: 16:1.889e-04  8:1.888e-04  6:2.041e-04  5:2.841e-04  4:8.161e-04  3:6.189e-03  2:1.802e-01
+src 1 n=1000000 width 64 seed 1 N=102660: best step 18500/20000 (561 s)  L32 1.049e-04 (final 9.916e-05)  eff 4.37 (final 4.13)  knee b*=8  W_net 8.55e+05  W_lattice 293  overhead 2.92e+03 (comp 2.8e+03)
+   rate by b: 16:1.040e-04  8:1.059e-04  6:1.234e-04  5:2.428e-04  4:6.618e-04  3:3.975e-03  2:1.481e-01
+src 1 n=1000000 width 32 seed 0 N= 26756: best step 19750/20000 (542 s)  L32 6.995e-05 (final 7.119e-05)  eff 2.91 (final 2.97)  knee b*=8  W_net 2.31e+05  W_lattice 303  overhead 764 (comp 734)
+   rate by b: 16:7.009e-05  8:7.374e-05  6:1.016e-04  5:3.302e-04  4:1.806e-03  3:2.275e-02  2:3.355e-01
+src 1 n=1000000 width 32 seed 1 N= 26756: best step 19000/20000 (521 s)  L32 1.106e-04 (final 1.019e-04)  eff 4.61 (final 4.24)  knee b*=8  W_net 2.31e+05  W_lattice 284  overhead 814 (comp 781)
+   rate by b: 16:1.107e-04  8:1.165e-04  6:1.510e-04  5:4.694e-04  4:1.887e-03  3:1.239e-02  2:2.188e-01
+src 2 n=  10000 width 64 seed 0 N=102660: best step  1250/3000 (79 s)  L32 8.844e-03 (final 1.357e-02)  eff 3.68 (final 5.66)  knee b*=5  W_net 5.52e+05  W_lattice 159  overhead 3.48e+03 (comp 3.31e+03)
+   rate by b: 16:8.840e-03  8:8.908e-03  6:8.941e-03  5:9.330e-03  4:1.201e-02  3:3.184e-02  2:3.860e-01
+src 2 n=  10000 width 64 seed 1 N=102660: best step  1250/3000 (82 s)  L32 8.511e-03 (final 1.429e-02)  eff 3.55 (final 5.96)  knee b*=5  W_net 5.52e+05  W_lattice 159  overhead 3.47e+03 (comp 3.3e+03)
+   rate by b: 16:8.503e-03  8:8.539e-03  6:8.874e-03  5:8.998e-03  4:1.281e-02  3:2.971e-02  2:3.072e-01
+src 2 n=  10000 width 32 seed 0 N= 26756: best step  1250/3000 (80 s)  L32 5.013e-03 (final 4.604e-03)  eff 2.09 (final 1.92)  knee b*=6  W_net 1.79e+05  W_lattice 173  overhead 1.04e+03 (comp 996)
+   rate by b: 16:5.015e-03  8:4.992e-03  6:5.204e-03  5:6.141e-03  4:1.217e-02  3:5.171e-02  2:3.282e-01
+src 2 n=  10000 width 32 seed 1 N= 26756: best step  2000/3000 (78 s)  L32 6.301e-03 (final 6.176e-03)  eff 2.63 (final 2.57)  knee b*=6  W_net 1.79e+05  W_lattice 163  overhead 1.1e+03 (comp 1.05e+03)
+   rate by b: 16:6.297e-03  8:6.381e-03  6:6.828e-03  5:8.507e-03  4:1.908e-02  3:7.086e-02  2:3.747e-01
+src 2 n= 100000 width 64 seed 0 N=102660: best step  2250/8000 (217 s)  L32 1.219e-03 (final 1.517e-03)  eff 5.08 (final 6.32)  knee b*=6  W_net 6.53e+05  W_lattice 214  overhead 3.05e+03 (comp 2.92e+03)
+   rate by b: 16:1.219e-03  8:1.246e-03  6:1.209e-03  5:1.458e-03  4:2.530e-03  3:1.455e-02  2:2.344e-01
+src 2 n= 100000 width 64 seed 1 N=102660: best step  2250/8000 (219 s)  L32 1.273e-03 (final 1.744e-03)  eff 5.30 (final 7.27)  knee b*=6  W_net 6.53e+05  W_lattice 208  overhead 3.14e+03 (comp 3.01e+03)
+   rate by b: 16:1.272e-03  8:1.286e-03  6:1.270e-03  5:1.493e-03  4:2.606e-03  3:1.947e-02  2:1.784e-01
+src 2 n= 100000 width 32 seed 0 N= 26756: best step  4000/8000 (211 s)  L32 8.471e-04 (final 6.733e-04)  eff 3.53 (final 2.81)  knee b*=8  W_net 2.31e+05  W_lattice 220  overhead 1.05e+03 (comp 1.01e+03)
+   rate by b: 16:8.459e-04  8:8.516e-04  6:9.503e-04  5:1.136e-03  4:3.524e-03  3:3.052e-02  2:2.951e-01
+src 2 n= 100000 width 32 seed 1 N= 26756: best step  5250/8000 (216 s)  L32 8.458e-04 (final 7.086e-04)  eff 3.52 (final 2.95)  knee b*=8  W_net 2.31e+05  W_lattice 220  overhead 1.05e+03 (comp 1.01e+03)
+   rate by b: 16:8.435e-04  8:8.514e-04  6:9.953e-04  5:1.272e-03  4:2.859e-03  3:2.259e-02  2:2.428e-01
+src 2 n=1000000 width 64 seed 0 N=102660: best step 17500/20000 (556 s)  L32 1.442e-04 (final 1.279e-04)  eff 6.01 (final 5.33)  knee b*=6  W_net 6.53e+05  W_lattice 283  overhead 2.31e+03 (comp 2.18e+03)
+   rate by b: 16:1.446e-04  8:1.476e-04  6:1.567e-04  5:2.363e-04  4:7.119e-04  3:6.247e-03  2:2.198e-01
+src 2 n=1000000 width 64 seed 1 N=102660: best step 19750/20000 (557 s)  L32 8.945e-05 (final 8.200e-05)  eff 3.73 (final 3.42)  knee b*=8  W_net 8.55e+05  W_lattice 290  overhead 2.95e+03 (comp 2.84e+03)
+   rate by b: 16:8.986e-05  8:9.331e-05  6:1.030e-04  5:1.602e-04  4:5.189e-04  3:5.402e-03  2:1.668e-01
+src 2 n=1000000 width 32 seed 0 N= 26756: best step 19750/20000 (544 s)  L32 8.304e-05 (final 8.370e-05)  eff 3.46 (final 3.49)  knee b*=8  W_net 2.31e+05  W_lattice 292  overhead 791 (comp 759)
+   rate by b: 16:8.307e-05  8:8.434e-05  6:1.643e-04  5:3.177e-04  4:1.227e-03  3:1.225e-02  2:2.251e-01
+src 2 n=1000000 width 32 seed 1 N= 26756: best step 15750/20000 (528 s)  L32 1.234e-04 (final 7.210e-05)  eff 5.14 (final 3.00)  knee b*=8  W_net 2.31e+05  W_lattice 286  overhead 808 (comp 775)
+   rate by b: 16:1.249e-04  8:1.281e-04  6:2.213e-04  5:2.919e-04  4:1.282e-03  3:1.467e-02  2:2.453e-01
+
+    n  width  eff_fp32(med,range)   eff_final(med)  knee b*(values)   W_net/W_lattice(med,range)
+  10000   64     3.60 (3.03-4.05)     7.43        5,5,5,5,5,5          3501 (3468-3693)
+  10000   32     2.49 (2.09-3.32)     2.51        6,6,6,6,6,6          1068 (1021-1123)
+ 100000   64     6.11 (5.08-8.09)     6.79        6,6,6,6,6,6          3173 (3049-3265)
+ 100000   32     3.53 (2.82-4.67)     3.23        8,8,8,8,8,8          1031 (965-1088)
+1000000   64     4.60 (3.66-7.89)     4.60        8,8,6,8,6,8          2910 (2311-2952)
+1000000   32     3.34 (2.91-5.14)     3.04        8,16,8,8,8,8          799 (755-1429)

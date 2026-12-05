@@ -1,0 +1,39 @@
+A. d = 1, n = 10..1000, W = 0..10 (exact)
+  lower-bound floor / (1/2n), n = 10                           0.7400  [0.735, 0.745]  PASS
+  lower-bound floor / (1/2n), n = 30                           0.8563  [0.855, 0.865]  PASS
+  max upper/lower, Stage 2 (arcsine) codebook                  3.4704  [3, 3.5]  PASS
+  max upper/lower, one stored logit                            6.6251  [6, 6.7]  PASS
+B. N = d (one parameter per context), k = 1, 2, 500 sources
+  floor / (d/2n), d = 2, n = 1000                              0.9543  [0.91, 1.035]  PASS
+  threshold bits - (1/2)log2(n/d), arcsine, d = 2, n = 1000    0.5171  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), logit, d = 2, n = 1000      0.5171  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), p, d = 2, n = 1000          0.5171  [-1, 1]  PASS
+  floor / (d/2n), d = 2, n = 10000                             0.9918  [0.91, 1.035]  PASS
+  threshold bits - (1/2)log2(n/d), arcsine, d = 2, n = 10000  -0.1439  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), logit, d = 2, n = 10000     0.8561  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), p, d = 2, n = 10000        -0.1439  [-1, 1]  PASS
+  floor / (d/2n), d = 2, n = 100000                            0.9132  [0.91, 1.035]  PASS
+  threshold bits - (1/2)log2(n/d), arcsine, d = 2, n = 100000   0.1952  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), logit, d = 2, n = 100000    0.1952  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), p, d = 2, n = 100000        0.1952  [-1, 1]  PASS
+  floor / (d/2n), d = 4, n = 1000                              0.9636  [0.91, 1.035]  PASS
+  threshold bits - (1/2)log2(n/d), arcsine, d = 4, n = 1000    0.0171  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), logit, d = 4, n = 1000      0.0171  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), p, d = 4, n = 1000          0.0171  [-1, 1]  PASS
+  floor / (d/2n), d = 4, n = 10000                             1.0338  [0.91, 1.035]  PASS
+  threshold bits - (1/2)log2(n/d), arcsine, d = 4, n = 10000   0.3561  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), logit, d = 4, n = 10000     0.3561  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), p, d = 4, n = 10000         0.3561  [-1, 1]  PASS
+  floor / (d/2n), d = 4, n = 100000                            1.0290  [0.91, 1.035]  PASS
+  threshold bits - (1/2)log2(n/d), arcsine, d = 4, n = 100000  -0.3048  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), logit, d = 4, n = 100000    0.6952  [-1, 1]  PASS
+  threshold bits - (1/2)log2(n/d), p, d = 4, n = 100000        0.6952  [-1, 1]  PASS
+C. N < d: misspecification floors, order-2 sources, 4000 sources
+  median floor, order-0 model (N = 1), nats/token              0.1083  [0.1075, 0.1085]  PASS
+  median floor, order-1 model (N = 2), nats/token              0.0541  [0.0535, 0.0545]  PASS
+D. below one bit per parameter, d = 4, n = 1e4
+  risk at W = 0 (nats)                                         0.2016  [0.195, 0.205]  PASS
+  best risk with W < 4 bits (nats)                             0.1349  [0.13, 0.14]  PASS
+  risk at one bit per parameter, W = 4 (nats)                  0.0630  [0.0625, 0.0635]  PASS
+  risk ratio per further bit per parameter (mean)              3.7086  [3.6, 3.9]  PASS
+34 of 34 checks pass; 20 s

@@ -1,0 +1,83 @@
+stage 1 V=2 n=None: 0.1 s
+stage 1 V=2 n=100: 0.1 s
+stage 1 V=2 n=1000: 0.1 s
+stage 1 V=2 n=10000: 0.1 s
+stage 1 V=2 n=100000: 0.1 s
+stage 1 V=4 n=None: 0.2 s
+stage 1 V=4 n=100: 0.2 s
+stage 1 V=4 n=1000: 0.2 s
+stage 1 V=4 n=10000: 0.2 s
+stage 1 V=4 n=100000: 0.2 s
+stage 1 V=8 n=None: 0.4 s
+stage 1 V=8 n=100: 0.4 s
+stage 1 V=8 n=1000: 0.4 s
+stage 1 V=8 n=10000: 0.4 s
+stage 1 V=8 n=100000: 0.4 s
+stage 3 V=2 k=1: 8.3 s
+stage 3 V=2 k=2: 8.6 s
+stage 3 V=4 k=1: 9.1 s
+stage 3 V=4 k=2: 10.2 s
+stage 1 V=2 k=0 d=1: storage slope -2.018 (conjecture -2.000)
+  n=   100: floor/(d/2n) 0.961  additivity error 0.056  crossover 3.3 bits  (d/2)log2(n/d) 3.3
+  n=  1000: floor/(d/2n) 0.995  additivity error 0.030  crossover 4.7 bits  (d/2)log2(n/d) 5.0
+  n= 10000: floor/(d/2n) 1.000  additivity error 0.023  crossover 6.3 bits  (d/2)log2(n/d) 6.6
+  n=100000: floor/(d/2n) 0.998  additivity error 0.026  crossover 8.0 bits  (d/2)log2(n/d) 8.3
+stage 1 V=4 k=0 d=3: storage slope -0.673 (conjecture -0.667)
+  n=   100: floor/(d/2n) 0.921  additivity error 0.047  crossover 8.3 bits  (d/2)log2(n/d) 7.6
+  n=  1000: floor/(d/2n) 0.982  additivity error 0.009  crossover 12.5 bits  (d/2)log2(n/d) 12.6
+  n= 10000: floor/(d/2n) 1.001  additivity error 0.018  crossover 17.1 bits  (d/2)log2(n/d) 17.6
+  n=100000: floor/(d/2n) 1.005  additivity error 0.012  crossover 22.1 bits  (d/2)log2(n/d) 22.5
+stage 1 V=8 k=0 d=7: storage slope -0.289 (conjecture -0.286)
+  n=   100: floor/(d/2n) 0.856  additivity error 0.056  crossover 15.4 bits  (d/2)log2(n/d) 13.4
+  n=  1000: floor/(d/2n) 0.961  additivity error 0.012  crossover 24.2 bits  (d/2)log2(n/d) 25.1
+  n= 10000: floor/(d/2n) 0.994  additivity error 0.005  crossover 34.9 bits  (d/2)log2(n/d) 36.7
+  n=100000: floor/(d/2n) 0.995  additivity error 0.005  crossover 46.2 bits  (d/2)log2(n/d) 48.3
+stage 3 V=2 k=1 d=2: storage slope -1.004 (conjecture -1.000)
+  n=  1000: floor/(d/2n) 0.999  additivity error 0.069  crossover 8.4 bits  (d/2)log2(n/d) 9.0
+  n= 10000: floor/(d/2n) 0.918  additivity error 0.065  crossover 11.9 bits  (d/2)log2(n/d) 12.3
+  n=100000: floor/(d/2n) 1.064  additivity error 0.032  crossover 15.0 bits  (d/2)log2(n/d) 15.6
+stage 3 V=2 k=2 d=4: storage slope -0.500 (conjecture -0.500)
+  n=  1000: floor/(d/2n) 0.967  additivity error 0.058  crossover 15.8 bits  (d/2)log2(n/d) 15.9
+  n= 10000: floor/(d/2n) 1.029  additivity error 0.044  crossover 21.6 bits  (d/2)log2(n/d) 22.6
+  n=100000: floor/(d/2n) 0.943  additivity error 0.026  crossover 28.4 bits  (d/2)log2(n/d) 29.2
+stage 3 V=4 k=1 d=12: storage slope -0.168 (conjecture -0.167)
+  n=  1000: floor/(d/2n) 0.964  additivity error 0.048  crossover 39.8 bits  (d/2)log2(n/d) 38.3
+  n= 10000: floor/(d/2n) 1.018  additivity error 0.018  crossover 57.2 bits  (d/2)log2(n/d) 58.2
+  n=100000: floor/(d/2n) 1.003  additivity error 0.014  crossover 76.6 bits  (d/2)log2(n/d) 78.1
+stage 3 V=4 k=2 d=48: storage slope -0.042 (conjecture -0.042)
+  n=  1000: floor/(d/2n) 0.890  additivity error 0.036  crossover 121.5 bits  (d/2)log2(n/d) 105.1
+  n= 10000: floor/(d/2n) 0.976  additivity error 0.013  crossover 184.8 bits  (d/2)log2(n/d) 184.9
+  n=100000: floor/(d/2n) 0.992  additivity error 0.012  crossover 260.5 bits  (d/2)log2(n/d) 264.6
+stage 2 n= 100 W= 0: lower 2.301e-01 upper 5.951e-01 ratio 2.59
+stage 2 n= 100 W= 1: lower 6.648e-02 upper 2.233e-01 ratio 3.36
+stage 2 n= 100 W= 2: lower 2.048e-02 upper 5.323e-02 ratio 2.60
+stage 2 n= 100 W= 3: lower 8.536e-03 upper 1.321e-02 ratio 1.55
+stage 2 n= 100 W= 4: lower 5.581e-03 upper 6.457e-03 ratio 1.16
+stage 2 n= 100 W= 5: lower 4.847e-03 upper 5.614e-03 ratio 1.16
+stage 2 n= 100 W= 6: lower 4.662e-03 upper 5.364e-03 ratio 1.15
+stage 2 n= 100 W= 7: lower 4.624e-03 upper 5.273e-03 ratio 1.14
+stage 2 n= 100 W= 8: lower 4.624e-03 upper 4.948e-03 ratio 1.07
+stage 2 n= 100 W= 9: lower 4.624e-03 upper 4.928e-03 ratio 1.07
+stage 2 n= 100 W=10: lower 4.624e-03 upper 4.874e-03 ratio 1.05
+stage 2 n= 300 W= 0: lower 2.301e-01 upper 5.951e-01 ratio 2.59
+stage 2 n= 300 W= 1: lower 6.487e-02 upper 2.232e-01 ratio 3.44
+stage 2 n= 300 W= 2: lower 1.806e-02 upper 5.341e-02 ratio 2.96
+stage 2 n= 300 W= 3: lower 5.728e-03 upper 1.308e-02 ratio 2.28
+stage 2 n= 300 W= 4: lower 2.619e-03 upper 3.396e-03 ratio 1.30
+stage 2 n= 300 W= 5: lower 1.850e-03 upper 2.073e-03 ratio 1.12
+stage 2 n= 300 W= 6: lower 1.658e-03 upper 1.838e-03 ratio 1.11
+stage 2 n= 300 W= 7: lower 1.610e-03 upper 1.773e-03 ratio 1.10
+stage 2 n= 300 W= 8: lower 1.598e-03 upper 1.743e-03 ratio 1.09
+stage 2 n= 300 W= 9: lower 1.596e-03 upper 1.677e-03 ratio 1.05
+stage 2 n= 300 W=10: lower 1.596e-03 upper 1.665e-03 ratio 1.04
+stage 2 n=1000 W= 0: lower 2.301e-01 upper 5.951e-01 ratio 2.59
+stage 2 n=1000 W= 1: lower 6.430e-02 upper 2.231e-01 ratio 3.47
+stage 2 n=1000 W= 2: lower 1.720e-02 upper 5.364e-02 ratio 3.12
+stage 2 n=1000 W= 3: lower 4.720e-03 upper 1.317e-02 ratio 2.79
+stage 2 n=1000 W= 4: lower 1.544e-03 upper 3.249e-03 ratio 2.10
+stage 2 n=1000 W= 5: lower 7.510e-04 upper 8.830e-04 ratio 1.18
+stage 2 n=1000 W= 6: lower 5.541e-04 upper 5.782e-04 ratio 1.04
+stage 2 n=1000 W= 7: lower 5.048e-04 upper 5.275e-04 ratio 1.04
+stage 2 n=1000 W= 8: lower 4.925e-04 upper 5.135e-04 ratio 1.04
+stage 2 n=1000 W= 9: lower 4.894e-04 upper 5.036e-04 ratio 1.03
+stage 2 n=1000 W=10: lower 4.887e-04 upper 5.019e-04 ratio 1.03

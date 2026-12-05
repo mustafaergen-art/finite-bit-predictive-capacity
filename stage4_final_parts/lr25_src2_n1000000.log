@@ -1,0 +1,18 @@
+{"python": "3.12.3", "numpy": "1.26.4", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "Orin", "machine": "aarch64", "seed": 2026, "steps": {"10000": 3000, "100000": 8000, "1000000": 20000}, "seeds": 3, "checkpoint": "both"}
+chosen learning rates: {64: 0.00025}
+src 2 n=1000000 width 64 seed 0 N=102660 [bestval]: best step 17750/20000 (579 s)  L32 1.283e-04 (bestval 1.283e-04, final 1.231e-04)  eff 5.35  knee b*=7  W_net 7.54e+05  W_lattice 285  overhead 2.64e+03 (comp 2.54e+03)
+   rate by b: 16:1.284e-04  12:1.283e-04  10:1.285e-04  8:1.270e-04  7:1.376e-04  6:1.632e-04  5:2.845e-04  4:1.309e-03  3:7.604e-03  2:2.124e-01
+src 2 n=1000000 width 64 seed 0 N=102660 [final]: best step 17750/20000 (579 s)  L32 1.231e-04 (bestval 1.283e-04, final 1.231e-04)  eff 5.13  knee b*=7  W_net 7.54e+05  W_lattice 286  overhead 2.64e+03 (comp 2.54e+03)
+   rate by b: 16:1.230e-04  12:1.234e-04  10:1.231e-04  8:1.243e-04  7:1.320e-04  6:1.766e-04  5:2.910e-04  4:1.417e-03  3:7.871e-03  2:2.142e-01
+src 2 n=1000000 width 64 seed 1 N=102660 [bestval]: best step 19750/20000 (574 s)  L32 9.482e-05 (bestval 9.482e-05, final 8.792e-05)  eff 3.95  knee b*=8  W_net 8.55e+05  W_lattice 289  overhead 2.96e+03 (comp 2.86e+03)
+   rate by b: 16:9.482e-05  12:9.480e-05  10:9.455e-05  8:9.759e-05  7:1.104e-04  6:1.627e-04  5:2.678e-04  4:8.838e-04  3:8.724e-03  2:1.955e-01
+src 2 n=1000000 width 64 seed 1 N=102660 [final]: best step 19750/20000 (574 s)  L32 8.792e-05 (bestval 9.482e-05, final 8.792e-05)  eff 3.66  knee b*=8  W_net 8.55e+05  W_lattice 290  overhead 2.95e+03 (comp 2.85e+03)
+   rate by b: 16:8.803e-05  12:8.803e-05  10:8.766e-05  8:9.097e-05  7:1.025e-04  6:1.436e-04  5:2.487e-04  4:8.646e-04  3:8.577e-03  2:1.965e-01
+src 2 n=1000000 width 64 seed 2 N=102660 [bestval]: best step 18750/20000 (574 s)  L32 9.429e-05 (bestval 9.429e-05, final 9.680e-05)  eff 3.93  knee b*=8  W_net 8.55e+05  W_lattice 289  overhead 2.96e+03 (comp 2.87e+03)
+   rate by b: 16:9.440e-05  12:9.385e-05  10:9.359e-05  8:9.786e-05  7:1.051e-04  6:1.343e-04  5:2.325e-04  4:1.664e-03  3:8.615e-03  2:1.981e-01
+src 2 n=1000000 width 64 seed 2 N=102660 [final]: best step 18750/20000 (574 s)  L32 9.680e-05 (bestval 9.429e-05, final 9.680e-05)  eff 4.03  knee b*=8  W_net 8.55e+05  W_lattice 289  overhead 2.96e+03 (comp 2.87e+03)
+   rate by b: 16:9.703e-05  12:9.627e-05  10:9.708e-05  8:9.891e-05  7:1.070e-04  6:1.190e-04  5:2.384e-04  4:1.686e-03  3:8.696e-03  2:1.989e-01
+
+    n  width  ckpt     eff_fp32(med,range)   knee b*(values)   W_net/W_lattice(med,range)
+1000000   64  bestval    3.95 (3.93-5.35)   7,8,8                  2957 (2643-2957)
+1000000   64  final      4.03 (3.66-5.13)   7,8,8                  2945 (2639-2959)

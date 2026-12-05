@@ -1,0 +1,22 @@
+{"python": "3.12.3", "numpy": "1.26.4", "torch": "2.14.1+cu130", "device": "cpu", "workers": 4, "machine": "aarch64", "seed": 2026, "steps": {"1000": 3000, "10000": 3000, "100000": 8000}, "seeds": 3}
+k=1 d=2: width 1 N=34 N/d=17.0  width 2 N=90 N/d=45.0  width 4 N=274 N/d=137.0  width 8 N=930 N/d=465.0  width 16 N=3394 N/d=1697.0
+k=2 d=4: width 1 N=35 N/d=8.8  width 2 N=92 N/d=23.0  width 4 N=278 N/d=69.5  width 8 N=938 N/d=234.5  width 16 N=3410 N/d=852.5
+sweep k=1 width  1 lr 1e-03: final rate 1.122e-02 (24.0 s)
+sweep k=1 width  1 lr 3e-03: final rate 1.123e-02 (24.0 s)
+sweep k=1 width  1 lr 1e-02: final rate 1.123e-02 (24.0 s)
+sweep k=1 width  1 lr 3e-04: final rate 1.123e-02 (24.1 s)
+sweep k=1 width  2 lr 1e-02: final rate 5.562e-05 (21.8 s)
+sweep k=1 width  2 lr 3e-04: final rate 1.123e-02 (22.0 s)
+sweep k=1 width  2 lr 1e-03: final rate 9.633e-05 (21.9 s)
+sweep k=1 width  2 lr 3e-03: final rate 6.298e-05 (22.0 s)
+sweep k=1 width  4 lr 3e-04: final rate 7.516e-05 (22.7 s)
+sweep k=1 width  4 lr 1e-02: final rate 5.845e-05 (22.5 s)
+sweep k=1 width  4 lr 1e-03: final rate 8.175e-05 (22.7 s)
+sweep k=1 width  4 lr 3e-03: final rate 8.419e-05 (22.7 s)
+sweep k=1 width  8 lr 3e-03: final rate 1.282e-04 (22.0 s)
+sweep k=1 width  8 lr 3e-04: final rate 1.042e-04 (22.0 s)
+sweep k=1 width  8 lr 1e-02: final rate 1.195e-04 (21.9 s)
+sweep k=1 width  8 lr 1e-03: final rate 1.290e-04 (22.2 s)
+sweep k=1 width 16 lr 3e-04: final rate 4.264e-05 (22.3 s)
+sweep k=1 width 16 lr 1e-02: final rate 7.398e-05 (22.2 s)
+sweep k=1 width 16 lr 1e-03: final rate 5.513e-05 (22.5 s)

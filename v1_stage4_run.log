@@ -1,0 +1,37 @@
+{"python": "3.12.3", "numpy": "1.26.4", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "Orin", "machine": "aarch64", "seed": 2026}
+src 0 n=  10000 width 64 N=102660: steps  3500 (103 s)  L32 1.104e-02  eff L/(d/2n) 4.60  knee b*=4  W_net 4.51e+05  W_comp 4.1e+05  W_lattice 144  overhead 3.13e+03 (comp 2.84e+03)
+   rate by b: 16:1.103e-02  8:1.107e-02  6:1.099e-02  5:1.187e-02  4:1.101e-02  3:2.638e-02  2:2.563e-01
+src 0 n=  10000 width 32 N= 26756: steps  4000 (114 s)  L32 8.281e-03  eff L/(d/2n) 3.45  knee b*=5  W_net 1.54e+05  W_comp 1.45e+05  W_lattice 155  overhead 988 (comp 934)
+   rate by b: 16:8.277e-03  8:8.292e-03  6:8.708e-03  5:8.629e-03  4:1.224e-02  3:3.635e-02  2:5.296e-01
+src 0 n= 100000 width 64 N=102660: steps  5250 (149 s)  L32 1.950e-03  eff L/(d/2n) 8.12  knee b*=5  W_net 5.52e+05  W_comp 5.05e+05  W_lattice 203  overhead 2.72e+03 (comp 2.48e+03)
+   rate by b: 16:1.949e-03  8:1.950e-03  6:1.999e-03  5:1.932e-03  4:2.897e-03  3:1.391e-02  2:1.963e-01
+src 0 n= 100000 width 32 N= 26756: steps  8000 (227 s)  L32 1.046e-03  eff L/(d/2n) 4.36  knee b*=6  W_net 1.79e+05  W_comp 1.69e+05  W_lattice 208  overhead 861 (comp 810)
+   rate by b: 16:1.045e-03  8:1.057e-03  6:1.093e-03  5:1.162e-03  4:2.137e-03  3:1.592e-02  2:3.281e-01
+src 0 n=1000000 width 64 N=102660: steps  5000 (147 s)  L32 6.681e-04  eff L/(d/2n) 27.84  knee b*=6  W_net 6.53e+05  W_comp 6.16e+05  W_lattice 224  overhead 2.91e+03 (comp 2.75e+03)
+   rate by b: 16:6.684e-04  8:6.673e-04  6:6.698e-04  5:9.611e-04  4:1.004e-03  3:4.350e-03  2:2.679e-01
+src 0 n=1000000 width 32 N= 26756: steps  8250 (237 s)  L32 3.609e-04  eff L/(d/2n) 15.04  knee b*=8  W_net 2.31e+05  W_comp 2.19e+05  W_lattice 237  overhead 974 (comp 923)
+   rate by b: 16:3.592e-04  8:3.611e-04  6:4.125e-04  5:4.635e-04  4:1.174e-03  3:2.199e-02  2:2.787e-01
+src 1 n=  10000 width 64 N=102660: steps  3500 (99 s)  L32 1.388e-02  eff L/(d/2n) 5.78  knee b*=5  W_net 5.52e+05  W_comp 5.2e+05  W_lattice 137  overhead 4.04e+03 (comp 3.81e+03)
+   rate by b: 16:1.388e-02  8:1.385e-02  6:1.387e-02  5:1.358e-02  4:1.722e-02  3:2.368e-02  2:2.227e-01
+src 1 n=  10000 width 32 N= 26756: steps  4000 (114 s)  L32 1.370e-02  eff L/(d/2n) 5.71  knee b*=6  W_net 1.79e+05  W_comp 1.7e+05  W_lattice 136  overhead 1.32e+03 (comp 1.25e+03)
+   rate by b: 16:1.370e-02  8:1.385e-02  6:1.394e-02  5:1.522e-02  4:1.662e-02  3:4.739e-02  2:2.552e-01
+src 1 n= 100000 width 64 N=102660: steps  4250 (121 s)  L32 2.272e-03  eff L/(d/2n) 9.46  knee b*=5  W_net 5.52e+05  W_comp 5.12e+05  W_lattice 189  overhead 2.92e+03 (comp 2.71e+03)
+   rate by b: 16:2.269e-03  8:2.250e-03  6:2.273e-03  5:2.289e-03  4:2.674e-03  3:5.395e-03  2:1.637e-01
+src 1 n= 100000 width 32 N= 26756: steps  4250 (122 s)  L32 1.551e-03  eff L/(d/2n) 6.46  knee b*=6  W_net 1.79e+05  W_comp 1.7e+05  W_lattice 205  overhead 877 (comp 830)
+   rate by b: 16:1.548e-03  8:1.532e-03  6:1.666e-03  5:1.975e-03  4:3.999e-03  3:1.823e-02  2:3.251e-01
+src 1 n=1000000 width 64 N=102660: steps  5750 (170 s)  L32 6.204e-04  eff L/(d/2n) 25.85  knee b*=6  W_net 6.53e+05  W_comp 6.05e+05  W_lattice 230  overhead 2.84e+03 (comp 2.63e+03)
+   rate by b: 16:6.212e-04  8:6.256e-04  6:6.804e-04  5:7.636e-04  4:9.087e-04  3:3.470e-03  2:2.054e-01
+src 1 n=1000000 width 32 N= 26756: steps 11000 (318 s)  L32 4.085e-04  eff L/(d/2n) 17.02  knee b*=8  W_net 2.31e+05  W_comp 2.18e+05  W_lattice 240  overhead 964 (comp 909)
+   rate by b: 16:4.064e-04  8:4.191e-04  6:4.812e-04  5:4.857e-04  4:7.950e-04  3:2.150e-02  2:2.925e-01
+src 2 n=  10000 width 64 N=102660: steps  3500 (98 s)  L32 8.192e-03  eff L/(d/2n) 3.41  knee b*=5  W_net 5.52e+05  W_comp 5.22e+05  W_lattice 160  overhead 3.44e+03 (comp 3.26e+03)
+   rate by b: 16:8.188e-03  8:8.051e-03  6:8.420e-03  5:8.139e-03  4:9.749e-03  3:2.310e-02  2:3.006e-01
+src 2 n=  10000 width 32 N= 26756: steps  3500 (98 s)  L32 5.803e-03  eff L/(d/2n) 2.42  knee b*=5  W_net 1.54e+05  W_comp 1.45e+05  W_lattice 166  overhead 922 (comp 874)
+   rate by b: 16:5.801e-03  8:5.748e-03  6:5.805e-03  5:6.260e-03  4:1.133e-02  3:2.697e-02  2:2.905e-01
+src 2 n= 100000 width 64 N=102660: steps  3750 (106 s)  L32 2.596e-03  eff L/(d/2n) 10.82  knee b*=5  W_net 5.52e+05  W_comp 5.17e+05  W_lattice 181  overhead 3.06e+03 (comp 2.86e+03)
+   rate by b: 16:2.602e-03  8:2.617e-03  6:2.811e-03  5:2.803e-03  4:3.320e-03  3:8.486e-03  2:2.301e-01
+src 2 n= 100000 width 32 N= 26756: steps  4250 (120 s)  L32 1.296e-03  eff L/(d/2n) 5.40  knee b*=6  W_net 1.79e+05  W_comp 1.72e+05  W_lattice 207  overhead 867 (comp 832)
+   rate by b: 16:1.296e-03  8:1.310e-03  6:1.365e-03  5:1.636e-03  4:2.758e-03  3:1.518e-02  2:2.668e-01
+src 2 n=1000000 width 64 N=102660: steps 14000 (406 s)  L32 3.551e-04  eff L/(d/2n) 14.80  knee b*=4  W_net 4.51e+05  W_comp 3.74e+05  W_lattice 241  overhead 1.88e+03 (comp 1.55e+03)
+   rate by b: 16:3.571e-04  8:3.585e-04  6:3.343e-04  5:2.641e-04  4:3.864e-04  3:1.414e-03  2:2.740e-01
+src 2 n=1000000 width 32 N= 26756: steps 13000 (374 s)  L32 2.284e-04  eff L/(d/2n) 9.52  knee b*=6  W_net 1.79e+05  W_comp 1.68e+05  W_lattice 263  overhead 682 (comp 640)
+   rate by b: 16:2.282e-04  8:2.276e-04  6:2.244e-04  5:2.871e-04  4:6.881e-04  3:1.584e-02  2:2.684e-01

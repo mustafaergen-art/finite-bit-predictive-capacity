@@ -1,0 +1,3 @@
+{"python": "3.12.3", "numpy": "1.26.4", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "Orin", "machine": "aarch64", "seed": 2026}
+src 0 n=1000000 width 64 N=102660: steps  7750 (222 s)  L32 4.688e-04  eff L/(d/2n) 19.53  knee b*=6  W_net 6.53e+05  W_comp 5.95e+05  W_lattice 232  overhead 2.81e+03 (comp 2.56e+03)
+   rate by b: 16:4.660e-04  8:4.666e-04  6:5.029e-04  5:5.381e-04  4:4.115e-04  3:2.619e-03  2:2.268e-01

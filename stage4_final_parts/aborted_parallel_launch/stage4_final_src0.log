@@ -1,0 +1,13 @@
+The following list shows the CCs this version of PyTorch was built for and the hardware CCs it supports:
+- 8.0 which supports hardware CC >=8.0,<9.0 except {8.7}
+- 9.0 which supports hardware CC >=9.0,<10.0
+- 10.0 which supports hardware CC >=10.0,<11.0 except {10.1}
+- 11.0 which supports hardware CC {10.1, 11.0}
+- 12.0 which supports hardware CC >=12.0,<13.0
+No published PyTorch CUDA builds for release 2.14.1+cu130 support this GPU. Visit https://pytorch.org/get-started/locally/ to find a compatible release.
+{"python": "3.12.3", "numpy": "1.26.4", "torch": "2.14.1+cu130", "cuda": "13.0", "gpu": "Orin", "machine": "aarch64", "seed": 2026, "steps": {"10000": 3000, "100000": 8000, "1000000": 20000}, "seeds": 3, "checkpoint": "both"}
+chosen learning rates: {64: 0.0001, 32: 0.0005}
+src 0 n=  10000 width 64 seed 0 N=102660 [bestval]: best step  3000/3000 (221 s)  L32 8.962e-03 (bestval 8.962e-03, final 8.962e-03)  eff 3.73  knee b*=5  W_net 5.52e+05  W_lattice 148  overhead 3.74e+03 (comp 3.58e+03)
+   rate by b: 16:8.960e-03  12:8.966e-03  10:8.973e-03  8:8.966e-03  7:8.954e-03  6:9.376e-03  5:9.470e-03  4:1.358e-02  3:4.053e-02  2:2.745e-01
+src 0 n=  10000 width 64 seed 0 N=102660 [final]: best step  3000/3000 (221 s)  L32 8.962e-03 (bestval 8.962e-03, final 8.962e-03)  eff 3.73  knee b*=5  W_net 5.52e+05  W_lattice 148  overhead 3.74e+03 (comp 3.58e+03)
+   rate by b: 16:8.960e-03  12:8.966e-03  10:8.973e-03  8:8.966e-03  7:8.954e-03  6:9.376e-03  5:9.470e-03  4:1.358e-02  3:4.053e-02  2:2.745e-01

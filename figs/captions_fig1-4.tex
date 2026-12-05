@@ -1,0 +1,48 @@
+% Captions for Figs. 1-4 (IEEE Trans. Inf. Theory). Numbers from run.log / fbpc_results.csv / fbpc_sandwich.csv.
+
+% Fig. 1 -- fig1_stage1_storage_sampling.pdf (figure*, full width)
+\caption{Storage--sampling trade-off for i.i.d.\ sources on $V=2,4,8$ symbols ($d=V-1$).
+Each curve is the excess rate $L$ (nats/symbol) of the Laplace estimator quantized to the
+simplex grid $\{j/M\}$, $W=\log_2\binom{M+V-1}{V-1}$ bits, averaged over $T=20\,000$
+distributions drawn uniformly from $\mathcal{P}(0,\eta)$, $\eta=0.02$.
+Colored curves: $n=10^2,\dots,10^5$ samples (light to dark); black: $n=\infty$ (quantization
+error only). Dashed lines: sampling floor $d/2n$. Dotted line: reference slope $-2/d$
+in $\log_2 L$ per bit. The fitted $n=\infty$ slopes are $-2.018$, $-0.673$, and $-0.289$,
+against $-2$, $-2/3$, and $-2/7$; the finite-$n$ curves agree with the sum of
+floor and quantization error to within $5.6\%$.}
+\label{fig:stage1}
+
+% Fig. 2 -- fig2_threshold.pdf (single column)
+\caption{Measured storage threshold against the conjectured value
+$\frac{d}{2}\log_2(n/d)$ for all $24$ source/sample-size pairs: i.i.d.\ sources with
+$d=1,3,7$ (open markers, $n=10^2$--$10^5$) and order-$k$ Markov sources with
+$(V,k)=(2,1),(2,2),(4,1),(4,2)$, i.e.\ $d=2,4,12,48$ (filled markers, $n=10^3$--$10^5$).
+The crossover $W_\times$ is the smallest budget at which the best quantized risk falls to
+twice the sampling floor (log-interpolated between grid points). Dashed line:
+$W_\times=\frac{d}{2}\log_2\frac{n}{d}$. For $n/d\ge 100$ every point lies within $7\%$
+of the line; the largest deviations ($+15\%$ for $d=7$, $n=10^2$ and $+16\%$ for $d=48$,
+$n=10^3$) occur at $n/d<25$, outside the asymptotic regime.}
+\label{fig:threshold}
+
+% Fig. 3 -- fig3_dimension.pdf
+\caption{Dimension dependence of both terms of the rate. (a) Fitted storage exponent at
+$n=\infty$ (slope of $\log_2 L$ against $W$ over the grids with $M\ge 8V$), normalized by
+the conjectured $-2/d$; all seven sources give $1.000$--$1.012$, including $d=48$
+($V=4$, $k=2$, fitted slope $-0.042$). (b) Sampling floor normalized by $d/2n$ for every
+sample size with $n/d\ge 100$ (points offset horizontally by $n$), with $\pm 1$ standard
+error; all lie in $[0.92,\,1.06]$. Open markers: i.i.d.\ sources (Stage~1, $T=20\,000$
+distributions); filled markers: Markov sources (Stage~3, $T=500$ sources, risk weighted by
+the stationary context law).}
+\label{fig:dimension}
+
+% Fig. 4 -- fig4_two_sided.pdf
+\caption{Two-sided bounds on the $W$-bit minimax risk $R^*_{n,0}(W)$ for $V=2$,
+$n=100,300,1000$, $\eta=0.02$. (a) Lower bound (dashed, open markers): exact Bayes risk of
+the best $W$-bit scheme under a discretized Jeffreys prior on $[\eta,1-\eta]$, computed by
+dynamic programming over count intervals. Upper bound (solid): worst-case risk over
+$p\in[\eta,1-\eta]$ of a $2^W$-cell codebook uniform in $\arcsin\sqrt{p}$ applied to the
+add-one estimate. Dotted lines: $1/2n$. (b) Ratio of the bounds. It peaks at
+$3.36$, $3.44$, and $3.47$ (at $W=1$), drops below $1.2$ once $W$ exceeds the threshold
+$\frac{1}{2}\log_2 n$ by about one bit, and is $1.03$--$1.05$ at $W=10$, so the
+bounds pin $R^*_{n,0}(W)$ to within a small constant factor at every $W$.}
+\label{fig:sandwich}
