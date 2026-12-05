@@ -21,16 +21,22 @@ W_C = 3e6                             # right edge of panel (c)
 # n = 1e5, 1e-4 at n = 1e6); they are not points of the eps = 1e-2 curves.
 NETS = {32: (26756, (6, 7, 8)), 64: (102660, (5, 7, 8))}
 D_NETS = 48
-BLUE, ORANGE, PURPLE, DARK = "#2a78d6", "#f0683a", "#7b4ea3", "#333333"
-SHADES = ("#0b3d91", "#2a78d6", "#6aa5ea")      # dark to light
+# Style of Figs. 1-7 (make_figs.py): STIX serif at 8 pt, IEEE two-column width, same palette.
+DCOL = 7.16                                         # IEEE two-column width (in)
+INK, INK2, GRID, SHADE = "#0b0b0b", "#52514e", "#dedcd6", "#efeeea"
+C1, C2, C3 = "#2a78d6", "#eb6834", "#1baf7a"        # categorical slots 1-3
+SHADES = ("#0d366b", "#256abf", "#86b6ef")          # ordinal blue ramp, dark to light
 STYLE = {
-    "font.family": "serif",
-    "font.serif": ["Times New Roman", "Nimbus Roman", "Liberation Serif", "STIXGeneral", "DejaVu Serif"],
-    "mathtext.fontset": "stix", "font.size": 9, "axes.labelsize": 10, "axes.titlesize": 10,
-    "xtick.labelsize": 8.5, "ytick.labelsize": 8.5, "legend.fontsize": 7.5, "legend.frameon": False,
-    "axes.edgecolor": "#555555", "axes.linewidth": 0.8, "xtick.color": "#555555", "ytick.color": "#555555",
-    "axes.grid": True, "grid.color": "#dddddd", "grid.linewidth": 0.6, "axes.axisbelow": True,
-    "pdf.fonttype": 42, "ps.fonttype": 42,          # embed TrueType fonts (no Type 3), as in Figs. 1-7
+    "font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "stix",
+    "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 7,
+    "xtick.labelsize": 7, "ytick.labelsize": 7,
+    "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
+    "text.color": INK, "axes.linewidth": 0.6, "xtick.major.width": 0.6,
+    "ytick.major.width": 0.6, "xtick.minor.width": 0.4, "ytick.minor.width": 0.4,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.4, "axes.axisbelow": True,
+    "lines.linewidth": 1.1, "lines.markersize": 3.8, "legend.frameon": False,
+    "pdf.fonttype": 42, "ps.fonttype": 42,          # embed TrueType fonts (no Type 3)
+    "savefig.bbox": "tight", "savefig.pad_inches": 0.02, "figure.dpi": 150,
 }
 
 def threshold(d, n=N_TOKENS):
@@ -90,69 +96,69 @@ def approach(lo, wall, m=600):
 def make(path="fbpc_results.csv", outdir="figs"):
     n = N_TOKENS
     with plt.rc_context(STYLE):
-        fig, (a, b, c) = plt.subplots(1, 3, figsize=(6.92, 2.75), layout="constrained")
+        fig, (a, b, c) = plt.subplots(1, 3, figsize=(DCOL, 2.45), layout="constrained")
         b.sharey(a)
         b.tick_params(labelleft=False)
 
         # (a) stored bits against the source dimension d
         d = np.logspace(0, math.log10(n / 10), 600)
-        a.fill_between(d, threshold(d), W_MAX, color="#ececec", lw=0)
+        a.fill_between(d, threshold(d), W_MAX, color=SHADE, lw=0)
         for eps, col in zip(EPS, SHADES):
             wall = 2 * n * eps
             g = approach(1.0, wall)
-            a.plot(np.append(g, wall), np.append(capacity(g, eps), W_MAX), color=col, lw=1.4)
+            a.plot(np.append(g, wall), np.append(capacity(g, eps), W_MAX), color=col, lw=1.1)
             a.text(wall * 1.16, 6e5, r"$\varepsilon=10^{%d}$" % round(math.log10(eps)),
-                   rotation=90, va="top", ha="left", color=col, fontsize=8)
-        a.plot(d, threshold(d), color=DARK, lw=1.6)
+                   rotation=90, va="top", ha="left", color=col, fontsize=7)
+        a.plot(d, threshold(d), color=INK, lw=1.3)
         meas = crossovers(path)
-        handles = [Line2D([], [], color=DARK, lw=1.6, label="threshold"),
-                   Line2D([], [], color=SHADES[1], lw=1.4, label=r"capacity $C_\varepsilon$"),
-                   Patch(color="#ececec", label="bits do not help")]
+        handles = [Line2D([], [], color=INK, lw=1.3, label="threshold"),
+                   Line2D([], [], color=SHADES[1], lw=1.1, label=r"capacity $C_\varepsilon$"),
+                   Patch(color=SHADE, label="bits do not help")]
         if meas:
             ds = sorted(meas)
-            a.plot(ds, [meas[x] for x in ds], "o", ms=4, mfc="white", mec=DARK, mew=0.9, zorder=5,
+            a.plot(ds, [meas[x] for x in ds], "o", ms=3.8, mfc="white", mec=INK, mew=0.9, zorder=5,
                    clip_on=False)                # the d = 1 point sits on the left axis
-            handles.insert(1, Line2D([], [], ls="", marker="o", ms=4, mfc="white", mec=DARK, mew=0.9,
+            handles.insert(1, Line2D([], [], ls="", marker="o", ms=3.8, mfc="white", mec=INK, mew=0.9,
                                      label="measured"))
         a.legend(handles=handles, loc="lower right", handlelength=1.4, labelspacing=0.25, borderaxespad=0.2)
         a.set(xscale="log", yscale="log", xlim=(1, n / 10), ylim=(1, W_MAX),
               xlabel=r"source dimension $d$", ylabel=r"stored bits $W$")
-        a.set_title(r"(a) $n=10^{5}$", loc="left")
+        a.set_title(r"(a) $n=10^{5}$", loc="left", pad=3)
 
         # (b) the same curves against the alphabet size V, for orders k = 0, 1, 2
-        for k, col in zip((0, 1, 2), (BLUE, ORANGE, PURPLE)):
+        for k, col in zip((0, 1, 2), (C1, C2, C3)):
             v_wall = v_at(2 * n * EPS_B, k)
             V = approach(2.0, v_wall)
-            b.plot(np.append(V, v_wall), np.append(capacity(dim(V, k), EPS_B), W_MAX), color=col, lw=1.4)
-            b.text(v_wall * 1.16, 6e5, r"$k=%d$" % k, rotation=90, va="top", ha="left", color=col, fontsize=8)
+            b.plot(np.append(V, v_wall), np.append(capacity(dim(V, k), EPS_B), W_MAX), color=col, lw=1.1)
+            b.text(v_wall * 1.16, 6e5, r"$k=%d$" % k, rotation=90, va="top", ha="left", color=col, fontsize=7)
             V = np.logspace(math.log10(2), math.log10(v_at(n / 10, k)), 400)
-            b.plot(V, threshold(dim(V, k)), color=col, lw=1.2, ls="--")
-        b.legend(handles=[Line2D([], [], color=DARK, lw=1.4, label=r"capacity $C_\varepsilon$"),
-                          Line2D([], [], color=DARK, lw=1.2, ls="--", label="threshold")],
+            b.plot(V, threshold(dim(V, k)), color=col, lw=0.9, ls="--")
+        b.legend(handles=[Line2D([], [], color=INK, lw=1.1, label=r"capacity $C_\varepsilon$"),
+                          Line2D([], [], color=INK, lw=0.9, ls="--", label="threshold")],
                  loc="lower right", handlelength=1.8, labelspacing=0.25, borderaxespad=0.2)
         b.set(xscale="log", xlim=(2, 5000), xlabel=r"alphabet size $V$")
-        b.set_title(r"(b) $n=10^{5}$, $\varepsilon=10^{-2}$", loc="left")
+        b.set_title(r"(b) $n=10^{5}$, $\varepsilon=10^{-2}$", loc="left", pad=3)
 
         # (c) the largest source a W-bit model can learn, for three training sizes
         for nn, col in zip(N_C, SHADES[::-1]):
             top = 2 * nn * EPS_B
             g = approach(1.0, top)
-            c.plot(np.append(capacity(g, EPS_B, nn), W_C), np.append(g, top), color=col, lw=1.4)
+            c.plot(np.append(capacity(g, EPS_B, nn), W_C), np.append(g, top), color=col, lw=1.1)
             c.text(2e6, top * 1.25, r"$n=10^{%d}$" % round(math.log10(nn)), ha="right", va="bottom",
-                   color=col, fontsize=8)
+                   color=col, fontsize=7)
         first = min(N * bs[0] for N, bs in NETS.values())
         c.plot([float(capacity(np.array([float(D_NETS)]), EPS_B, N_C[0])[0]), first], [D_NETS, D_NETS],
-               color="#888888", lw=0.8, ls=":")
+               color=INK2, lw=0.7, ls=":")
         for (width, (N, bs)), mk in zip(sorted(NETS.items()), ("o", "s")):
-            c.plot([N * bstar for bstar in bs], [D_NETS] * len(bs), mk, ms=3.8, mfc="none", mec=DARK, mew=0.7,
+            c.plot([N * bstar for bstar in bs], [D_NETS] * len(bs), mk, ms=3.8, mfc="none", mec=INK, mew=0.7,
                    zorder=5)                     # one marker per training size; they nearly coincide
-        c.legend(handles=[Line2D([], [], ls="", marker="o", ms=3.8, mfc="none", mec=DARK, mew=0.7, label="width 32"),
-                          Line2D([], [], ls="", marker="s", ms=3.8, mfc="none", mec=DARK, mew=0.7, label="width 64")],
-                 title=r"trained networks, $d=48$", title_fontsize=7.5, loc="lower right",
+        c.legend(handles=[Line2D([], [], ls="", marker="o", ms=3.8, mfc="none", mec=INK, mew=0.7, label="width 32"),
+                          Line2D([], [], ls="", marker="s", ms=3.8, mfc="none", mec=INK, mew=0.7, label="width 64")],
+                 title=r"trained networks, $d=48$", title_fontsize=7, loc="lower right",
                  handlelength=1.0, labelspacing=0.25, borderaxespad=0.2)
         c.set(xscale="log", yscale="log", xlim=(1, W_C), ylim=(1, 1e5),
               xlabel=r"stored bits $W$", ylabel=r"largest source dimension $d$")
-        c.set_title(r"(c) $\varepsilon=10^{-2}$", loc="left")
+        c.set_title(r"(c) $\varepsilon=10^{-2}$", loc="left", pad=3)
 
         os.makedirs(outdir, exist_ok=True)
         fig.savefig(os.path.join(outdir, "fig8_capacity_map.pdf"))
