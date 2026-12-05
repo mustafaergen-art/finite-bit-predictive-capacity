@@ -16,7 +16,9 @@ W_MAX = 1e6
 W_C = 3e6                             # right edge of panel (c)
 # Trained networks of Table 2 (final checkpoint, d = 48): parameters N and median knee b* at
 # n = 1e4, 1e5, 1e6.  Their stored bits are taken as N x b*; the 16-bit scales, biases and
-# normalization parameters are left out, which does not show at this scale.
+# normalization parameters are left out, which does not show at this scale.  The markers show
+# the bits each network needs to keep its own FP32 rate (about 6e-3 to 1e-2 at n = 1e4, 1e-3 at
+# n = 1e5, 1e-4 at n = 1e6); they are not points of the eps = 1e-2 curves.
 NETS = {32: (26756, (6, 7, 8)), 64: (102660, (5, 7, 8))}
 D_NETS = 48
 BLUE, ORANGE, PURPLE, DARK = "#2a78d6", "#f0683a", "#7b4ea3", "#333333"
@@ -28,6 +30,7 @@ STYLE = {
     "xtick.labelsize": 8.5, "ytick.labelsize": 8.5, "legend.fontsize": 7.5, "legend.frameon": False,
     "axes.edgecolor": "#555555", "axes.linewidth": 0.8, "xtick.color": "#555555", "ytick.color": "#555555",
     "axes.grid": True, "grid.color": "#dddddd", "grid.linewidth": 0.6, "axes.axisbelow": True,
+    "pdf.fonttype": 42, "ps.fonttype": 42,          # embed TrueType fonts (no Type 3), as in Figs. 1-7
 }
 
 def threshold(d, n=N_TOKENS):
@@ -79,8 +82,10 @@ def crossovers(path="fbpc_results.csv", n=100000):
     return out
 
 def approach(lo, wall, m=600):
-    # grid from lo that closes in on the wall geometrically; the curve is then drawn along the wall
-    return wall - (wall - lo) * np.logspace(0, -9, m)
+    # grid from lo to just below the wall: log-spaced points for the low end, merged with points
+    # that close in on the wall geometrically; the curve is then drawn along the wall
+    return np.unique(np.concatenate([np.logspace(math.log10(lo), math.log10(wall), m, endpoint=False),
+                                     wall - (wall - lo) * np.logspace(0, -9, m)]))
 
 def make(path="fbpc_results.csv", outdir="figs"):
     n = N_TOKENS
@@ -105,7 +110,8 @@ def make(path="fbpc_results.csv", outdir="figs"):
                    Patch(color="#ececec", label="bits do not help")]
         if meas:
             ds = sorted(meas)
-            a.plot(ds, [meas[x] for x in ds], "o", ms=4, mfc="white", mec=DARK, mew=0.9, zorder=5)
+            a.plot(ds, [meas[x] for x in ds], "o", ms=4, mfc="white", mec=DARK, mew=0.9, zorder=5,
+                   clip_on=False)                # the d = 1 point sits on the left axis
             handles.insert(1, Line2D([], [], ls="", marker="o", ms=4, mfc="white", mec=DARK, mew=0.9,
                                      label="measured"))
         a.legend(handles=handles, loc="lower right", handlelength=1.4, labelspacing=0.25, borderaxespad=0.2)
