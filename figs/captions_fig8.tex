@@ -1,0 +1,25 @@
+% Caption for Fig. 8 (IEEE Trans. Inf. Theory). Curves are formulas only (make_fig8.py); the
+% measured points come from fbpc_results.csv (n = 1e5) and the network markers from
+% fbpc_stage4_final_summary.csv (final checkpoint, learning rates 5e-4 / 1e-4).
+
+% Fig. 8 -- fig8_capacity_map.pdf (figure*, full width)
+\caption{Three views of the conjectured capacity
+$C_\varepsilon=\frac{d}{2}\log_2\frac{1}{2\varepsilon-d/n}$, the smallest number of stored
+bits at which the risk $\frac12\bigl(d/n+2^{-2W/d}\bigr)$ falls to $\varepsilon$; it is
+finite only for $d<2n\varepsilon$. (a) Stored bits against the source dimension $d$ at
+$n=10^5$. Black: storage threshold $\frac{d}{2}\log_2(n/d)$, at which the risk is twice the
+sampling floor $d/2n$; in the shaded region above it, further bits lower the risk by less
+than a factor of two. Blue: $C_\varepsilon$ for $\varepsilon=10^{-2},10^{-3},10^{-4}$, which
+grows linearly in $d$ and diverges at $d=2n\varepsilon$. Circles: measured crossover of the
+lattice scheme for the seven sources of Stages~1 and~3 ($d=1$ to $48$), which lies at
+$0.96$--$0.98$ of the threshold. (b) The same curves against the alphabet size $V$ for
+orders $k=0,1,2$, with $d=V^k(V-1)$, at $\varepsilon=10^{-2}$; the target becomes
+unreachable at $V\approx2001$, $45$, and $13$. (c) The largest source dimension that $W$
+stored bits can support at $\varepsilon=10^{-2}$, for $n=10^4,10^5,10^6$; the curves
+saturate at $d=2n\varepsilon$. Markers: the trained transformers of Table~2 ($d=48$, final
+checkpoint), placed at $N b^*$ bits, one marker per $n$. They show the bits each network
+needs to keep its own FP32 rate, which is about $10^{-2}$ only at $n=10^4$ and falls to
+about $10^{-4}$ at $n=10^6$, so they are not points on the $\varepsilon=10^{-2}$ curves.
+The dotted line marks the distance to the roughly $140$ bits that the formula gives for
+$d=48$.}
+\label{fig:capacity-map}
