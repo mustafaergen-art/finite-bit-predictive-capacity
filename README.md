@@ -1,7 +1,7 @@
 # Finite-Bit Predictive Capacity
 
 Code, results and figures for the numerical experiments of the manuscript
-*Finite-Bit Predictive Capacity for Sequential Models*.
+*Finite-Bit Predictive Capacity for Sequential Models* by Mustafa Ergen.
 
 The experiments test one conjecture: a predictor that stores `W` bits and is fitted to `n`
 tokens of a source with `d` free parameters has excess rate
