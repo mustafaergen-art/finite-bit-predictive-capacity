@@ -84,3 +84,7 @@ Notes:
 - `run_stage4_final.sh` is the driver that was actually used; it contains paths specific to that machine and must be edited before use elsewhere.
 - Seeds are fixed, but GPU training is not bit-exact. A rerun reproduced the final-checkpoint rates to within 0.8%; best-validation rates can differ more, because the selected step can change.
 - Without an explicit `--lr-of`, `fbpc_stage4.py` first runs its learning-rate sweep on a held-out source.
+
+## License
+
+MIT; see `LICENSE`.
